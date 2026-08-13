@@ -1,0 +1,30 @@
+name: "AquaControl Bridge"
+version: "1.3.0"
+slug: "aquacontrol_bridge"
+description: "Verbindt je EHEIM Digital-apparaten met AquaControl (aquacontrol.champseix.be) — draait 24/7 op je Home Assistant-toestel in plaats van op een Windows-pc."
+url: "https://aquacontrol.champseix.be"
+arch:
+  - aarch64
+  - amd64
+  - armv7
+  - armhf
+init: false
+# mDNS-namen zoals "eheimdigital.local" oplossen vereist het host-netwerk,
+# net zoals de losstaande Docker-versie van deze bridge (zie ../../Dockerfile).
+# Werkt ook zonder host_network zolang je een expliciet IP-adres invult bij
+# "EHEIM hub host" in de configuratie hieronder.
+host_network: true
+startup: application
+boot: auto
+options:
+  aquacontrol_email: ""
+  aquacontrol_password: ""
+  eheim_hub_host: "eheimdigital.local"
+  status_poll_seconds: 20
+  command_poll_seconds: 5
+schema:
+  aquacontrol_email: "str"
+  aquacontrol_password: "password"
+  eheim_hub_host: "str"
+  status_poll_seconds: "int(5,300)"
+  command_poll_seconds: "int(2,60)"
