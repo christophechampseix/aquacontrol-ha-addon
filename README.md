@@ -1,20 +1,47 @@
-# AquaControl add-ons for Home Assistant
+# AquaControl Bridge — Home Assistant add-on
 
-This folder is the root of a **standalone Home Assistant add-on
-repository**. It's staged here inside the main AquaControl project for
-convenience, but it's meant to be pushed as-is to its own small, public
-GitHub repository (name suggestion: `aquacontrol-ha-addon`), so that
-`repository.json` ends up at that repository's root — that's what lets
-people add it via **Settings → Add-ons → Add-on Store → ⋮ → Repositories**
-in Home Assistant using just the repo URL, no manual file copying needed.
+Verbindt je EHEIM Digital-apparaten met [AquaControl](https://aquacontrol.champseix.be),
+draaiend op je Home Assistant-toestel (Raspberry Pi, NAS, mini-pc, ...) in
+plaats van op een Windows-pc die weleens uitstaat. Geen kennis van Python of
+Docker nodig — dat regelt Home Assistant zelf.
 
-Once pushed, update `repository.json`'s `url` field to the real repo URL.
+## Installeren
 
-Contains one add-on today:
+1. Ga in Home Assistant naar **Instellingen → Add-ons → Add-on Store**.
+2. Klik rechtsboven op de drie puntjes (⋮) → **Repositories**.
+3. Plak deze link en klik op **Add** / **Toevoegen**:
 
-- **`aquacontrol_bridge/`** — connects EHEIM Digital devices to
-  [AquaControl](https://aquacontrol.champseix.be), running 24/7 on whatever
-  device hosts Home Assistant instead of depending on a Windows PC. See
-  `aquacontrol_bridge/DOCS.md` for the add-on's own documentation, and
-  `../HOME_ASSISTANT_ADDON.md` (in the main AquaControl repo) for the full
-  non-technical install walkthrough.
+   ```
+   https://github.com/christophechampseix/aquacontrol-ha-addon
+   ```
+
+4. Sluit het venster. Onderaan de Add-on Store verschijnt nu
+   **"AquaControl Bridge"**. Klik erop, dan op **Installeren**.
+5. Ga naar het tabblad **Configuratie**, vul je AquaControl e-mail en
+   wachtwoord in (dezelfde als op aquacontrol.champseix.be), en eventueel
+   het IP-adres van je EHEIM-hub als `eheimdigital.local` niet werkt op
+   jouw netwerk.
+6. Ga naar **Info**, klik op **Start**, en zet **"Start on boot"** aan.
+7. Check het tabblad **Log** — je zou een bevestiging moeten zien dat er
+   werd aangemeld en de hub gevonden is.
+
+Ga daarna naar **Apparaten** in AquaControl: je toestellen zouden zichtbaar
+en bedienbaar moeten worden.
+
+## Instellingen
+
+| Optie | Uitleg | Standaard |
+|---|---|---|
+| `aquacontrol_email` | Je AquaControl-inlogmail | — |
+| `aquacontrol_password` | Je AquaControl-wachtwoord | — |
+| `eheim_hub_host` | Hostnaam of IP van je EHEIM-hub | `eheimdigital.local` |
+| `status_poll_seconds` | Hoe vaak apparaatstatussen ververst worden | `20` |
+| `command_poll_seconds` | Hoe vaak gecheckt wordt op nieuwe opdrachten | `5` |
+
+Zie ook `aquacontrol_bridge/DOCS.md` voor dezelfde uitleg zoals die in de
+add-on zelf te zien is.
+
+## Niet dubbel draaien
+
+Draai de Windows-bridge en deze add-on niet tegelijk voor hetzelfde account
+— beide proberen dezelfde apparaten bij te werken. Kies er één.
